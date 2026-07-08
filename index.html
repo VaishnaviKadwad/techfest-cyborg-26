@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SYNTH-7 // Where Flesh Meets Firmware</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Space+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="bg-grid"></div>
+<canvas id="particles"></canvas>
+<div id="static-flicker"></div>
+<div class="cursor" id="cursor"></div>
+
+<div id="boot">
+  <div class="lines mono" id="boot-lines"></div>
+  <div class="bar-track"><div class="bar-fill"></div></div>
+</div>
+
+<nav>
+  <div class="logo">SYNTH<span>-7</span></div>
+  <div class="links">
+    <a href="#systems">Systems</a>
+    <a href="#builds">Builds</a>
+    <a href="#upgrade">Upgrade</a>
+  </div>
+  <div class="status"><span class="dot-live"></span><span>ONLINE</span></div>
+</nav>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="eyebrow">SYS.BOOT — DIAGNOSTIC COMPLETE</div>
+    <h1 class="headline">Where flesh<br>meets <span class="accent" id="glitchWord" data-text="firmware.">firmware.</span></h1>
+    <p class="sub">SYNTH-7 is a modular augmentation platform — optics, cognition, and motion engineered as one responsive system. Built for the body that refuses to stay unmodified.</p>
+    <div class="cta-row">
+      <a href="#systems" class="btn btn-primary">Run Diagnostics ▸</a>
+      <a href="#builds" class="btn btn-ghost">View Schematics</a>
+    </div>
+  </div>
+
+  <div class="hero-figure">
+    <svg viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <radialGradient id="g1" cx="50%" cy="40%" r="60%">
+          <stop offset="0%" stop-color="#00E5C7" stop-opacity="0.18"/>
+          <stop offset="100%" stop-color="#00E5C7" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <circle cx="200" cy="200" r="190" fill="url(#g1)"/>
+      <!-- head -->
+      <circle cx="200" cy="120" r="46" stroke="#8B95A5" stroke-width="1.2" opacity="0.7"/>
+      <circle cx="200" cy="120" r="46" stroke="#00E5C7" stroke-width="1.2" stroke-dasharray="4 6" opacity="0.8">
+        <animateTransform attributeName="transform" type="rotate" from="0 200 120" to="360 200 120" dur="14s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="186" cy="114" r="4" fill="#00E5C7"/>
+      <circle cx="214" cy="114" r="4" fill="#00E5C7"/>
+      <!-- neck / spine -->
+      <line x1="200" y1="166" x2="200" y2="230" stroke="#8B95A5" stroke-width="1.2" opacity="0.6"/>
+      <!-- torso frame -->
+      <rect x="150" y="230" width="100" height="120" rx="6" stroke="#8B95A5" stroke-width="1.2" opacity="0.6"/>
+      <line x1="200" y1="230" x2="200" y2="350" stroke="#00E5C7" stroke-width="1" stroke-dasharray="2 5" opacity="0.5"/>
+      <line x1="150" y1="270" x2="250" y2="270" stroke="#00E5C7" stroke-width="1" stroke-dasharray="2 5" opacity="0.5"/>
+      <line x1="150" y1="310" x2="250" y2="310" stroke="#00E5C7" stroke-width="1" stroke-dasharray="2 5" opacity="0.5"/>
+      <!-- core -->
+      <circle cx="200" cy="270" r="14" fill="none" stroke="#FFB627" stroke-width="1.5"/>
+      <circle cx="200" cy="270" r="5" fill="#FFB627">
+        <animate attributeName="opacity" values="1;0.3;1" dur="1.8s" repeatCount="indefinite"/>
+      </circle>
+      <!-- arms -->
+      <line x1="150" y1="245" x2="110" y2="300" stroke="#8B95A5" stroke-width="1.2" opacity="0.6"/>
+      <line x1="250" y1="245" x2="290" y2="300" stroke="#8B95A5" stroke-width="1.2" opacity="0.6"/>
+      <circle cx="110" cy="300" r="4" fill="#00E5C7"/>
+      <circle cx="290" cy="300" r="4" fill="#00E5C7"/>
+      <!-- data nodes -->
+      <circle cx="90" cy="150" r="2.5" fill="#FF6B6B"><animate attributeName="opacity" values="0.2;1;0.2" dur="2.4s" repeatCount="indefinite"/></circle>
+      <circle cx="320" cy="180" r="2.5" fill="#FF6B6B"><animate attributeName="opacity" values="1;0.2;1" dur="3.1s" repeatCount="indefinite"/></circle>
+      <circle cx="300" cy="90" r="2.5" fill="#00E5C7"><animate attributeName="opacity" values="0.3;1;0.3" dur="2.8s" repeatCount="indefinite"/></circle>
+    </svg>
+    <div class="scan-line"></div>
+  </div>
+
+  <div class="hero-corner-label mono">
+    <span>LAT 12.97°N</span>
+    <span>UNIT// SYNTH-7</span>
+    <span>REV 3.2.1</span>
+  </div>
+</section>
+
+<section class="systems" id="systems">
+  <div class="section-head">
+    <span class="section-tag">// SCAN RESULTS</span>
+    <h2 class="section-title">Four systems. <span>One chassis.</span></h2>
+  </div>
+  <div class="systems-grid">
+    <div class="sys-card" style="--pct:96%">
+      <div class="sys-id mono">SYS.01 — OPTIC ARRAY</div>
+      <div class="sys-name">Vision</div>
+      <p class="sys-desc">Dual-lens capture with adaptive low-light correction. Reads intent before you finish the gesture — the interface tracks attention, not just clicks.</p>
+      <div class="sys-meter-row"><div class="sys-meter"><i></i></div><span class="sys-pct mono">0%</span></div>
+    </div>
+    <div class="sys-card" style="--pct:88%">
+      <div class="sys-id mono">SYS.02 — NEURAL CORE</div>
+      <div class="sys-name">Cognition</div>
+      <p class="sys-desc">Edge inference at sub-40ms latency. Decisions route locally first, cloud second — the core never waits on a signal it doesn't have to.</p>
+      <div class="sys-meter-row"><div class="sys-meter"><i></i></div><span class="sys-pct mono">0%</span></div>
+    </div>
+    <div class="sys-card" style="--pct:99%">
+      <div class="sys-id mono">SYS.03 — SERVO FRAME</div>
+      <div class="sys-name">Motion</div>
+      <p class="sys-desc">Torque-mapped joints tuned to natural gait. Every interaction on this page — hover, scroll, reveal — mirrors that same calibrated responsiveness.</p>
+      <div class="sys-meter-row"><div class="sys-meter"><i></i></div><span class="sys-pct mono">0%</span></div>
+    </div>
+    <div class="sys-card" style="--pct:91%">
+      <div class="sys-id mono">SYS.04 — COMMS LINK</div>
+      <div class="sys-name">Connectivity</div>
+      <p class="sys-desc">Mesh-networked to nearby units, encrypted end to end. No augmentation operates alone; the network is part of the body.</p>
+      <div class="sys-meter-row"><div class="sys-meter"><i></i></div><span class="sys-pct mono">0%</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="netscan">
+  <div class="netscan-inner">
+    <div class="netscan-info">
+      <span class="section-tag">// PROXIMITY SCAN</span>
+      <h3>Nearby units detected</h3>
+      <p>SYNTH-7 mesh-links with any compatible frame inside a 40m radius. Every blip on this sweep is another body running the same firmware.</p>
+      <div class="netscan-legend mono">
+        <span><i class="dot-self"></i> YOUR UNIT</span>
+        <span><i class="dot-peer"></i> LINKED UNIT</span>
+        <span><i class="dot-unknown"></i> UNIDENTIFIED</span>
+      </div>
+    </div>
+    <div class="radar-wrap">
+      <svg viewBox="0 0 300 300" class="radar-svg">
+        <defs>
+          <radialGradient id="radarFade" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#00E5C7" stop-opacity="0.35"/>
+            <stop offset="100%" stop-color="#00E5C7" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <circle cx="150" cy="150" r="140" class="radar-ring"/>
+        <circle cx="150" cy="150" r="95" class="radar-ring"/>
+        <circle cx="150" cy="150" r="50" class="radar-ring"/>
+        <line x1="150" y1="10" x2="150" y2="290" class="radar-cross"/>
+        <line x1="10" y1="150" x2="290" y2="150" class="radar-cross"/>
+        <g class="radar-sweep">
+          <path d="M150,150 L150,10 A140,140 0 0,1 259,91 Z" fill="url(#radarFade)"/>
+          <line x1="150" y1="150" x2="150" y2="10" class="radar-beam"/>
+        </g>
+        <circle cx="150" cy="150" r="4" class="radar-self"/>
+        <circle cx="205" cy="98" r="3.5" class="radar-blip peer" style="--d:.4s"/>
+        <circle cx="96" cy="188" r="3.5" class="radar-blip peer" style="--d:1.6s"/>
+        <circle cx="220" cy="200" r="3.5" class="radar-blip unknown" style="--d:2.7s"/>
+        <circle cx="88" cy="90" r="3.5" class="radar-blip peer" style="--d:3.5s"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="vitals">
+  <svg class="vitals-wave" viewBox="0 0 1200 64" preserveAspectRatio="none">
+    <polyline points="0,32 150,32 170,10 190,54 210,32 400,32 420,18 440,46 460,32 700,32 720,6 740,58 760,32 1000,32 1020,14 1040,50 1060,32 1200,32"
+      fill="none" stroke="currentColor" stroke-width="1.5">
+      <animate attributeName="points"
+        values="0,32 150,32 170,10 190,54 210,32 400,32 420,18 440,46 460,32 700,32 720,6 740,58 760,32 1000,32 1020,14 1040,50 1060,32 1200,32;
+                0,32 150,32 170,18 190,46 210,32 400,32 420,10 440,54 460,32 700,32 720,14 740,50 760,32 1000,32 1020,6 1040,58 1060,32 1200,32;
+                0,32 150,32 170,10 190,54 210,32 400,32 420,18 440,46 460,32 700,32 720,6 740,58 760,32 1000,32 1020,14 1040,50 1060,32 1200,32"
+        dur="2.4s" repeatCount="indefinite"/>
+    </polyline>
+  </svg>
+  <div class="marquee-track mono" id="marquee">
+    <span>PULSE: <b>72 BPM</b></span>
+    <span>CORE TEMP: <b>36.9°C</b></span>
+    <span>UPTIME: <b>8,742 HRS</b></span>
+    <span>AUGMENTS ACTIVE: <b>14</b></span>
+    <span class="dim">LATENCY: 38ms</span>
+    <span>SIGNAL: <b>STRONG</b></span>
+    <span>BATTERY: <b>91%</b></span>
+    <span>SYNC: <b>STABLE</b></span>
+    <span>PULSE: <b>72 BPM</b></span>
+    <span>CORE TEMP: <b>36.9°C</b></span>
+    <span>UPTIME: <b>8,742 HRS</b></span>
+    <span>AUGMENTS ACTIVE: <b>14</b></span>
+    <span class="dim">LATENCY: 38ms</span>
+    <span>SIGNAL: <b>STRONG</b></span>
+    <span>BATTERY: <b>91%</b></span>
+    <span>SYNC: <b>STABLE</b></span>
+  </div>
+</section>
+
+<section class="fragments" id="fragments">
+  <svg class="circuit-trace" viewBox="0 0 1200 500" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M0,80 L300,80 L340,120 L700,120 L740,80 L1200,80"/>
+    <path class="alt" d="M0,420 L260,420 L300,380 L640,380 L680,420 L1200,420"/>
+    <path d="M100,0 L100,80" /><circle cx="100" cy="80" r="3"/>
+    <path d="M740,80 L740,0" /><circle cx="740" cy="80" r="3"/>
+    <path class="alt" d="M980,500 L980,420" /><circle cx="980" cy="420" r="3"/>
+  </svg>
+  <div class="section-head">
+    <div>
+      <span class="section-tag">// RECOVERED FRAGMENTS</span>
+      <h2 class="section-title">Not everyone <span>came back the same.</span></h2>
+    </div>
+    <div class="fragments-note mono">CORRUPTED SEGMENTS FROM DECOMMISSIONED UNITS.<br>HOVER TO ATTEMPT DECRYPTION.</div>
+  </div>
+  <div class="frag-grid">
+    <div class="frag-card" tabindex="0">
+      <div class="frag-id"><span>FRAGMENT_014B</span><span class="stamp">UNIT LOST — 041 DAYS</span></div>
+      <div class="frag-locked">I don't <span class="redact">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span> the difference anymore between <span class="redact">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span> and what the <span class="redact">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span> tells me to remember.</div>
+      <div class="frag-revealed">I don't <span class="cyan">feel</span> the difference anymore between memory and what the <span class="cyan">core</span> tells me to remember.</div>
+      <div class="frag-hint">[ DECRYPTED ]</div>
+    </div>
+    <div class="frag-card" tabindex="0">
+      <div class="frag-id"><span>FRAGMENT_027</span><span class="stamp">UNIT LOST — 112 DAYS</span></div>
+      <div class="frag-locked">Sometimes I catch the <span class="redact">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span> running before I've decided to <span class="redact">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>. It's faster than intent now.</div>
+      <div class="frag-revealed">Sometimes I catch the <span class="cyan">servo frame</span> running before I've decided to <span class="cyan">move</span>. It's faster than intent now.</div>
+      <div class="frag-hint">[ DECRYPTED ]</div>
+    </div>
+    <div class="frag-card" tabindex="0">
+      <div class="frag-id"><span>FRAGMENT_003</span><span class="stamp">UNIT LOST — 006 DAYS</span></div>
+      <div class="frag-locked">They asked if I'd do it again. I said <span class="redact">&nbsp;&nbsp;&nbsp;</span>. I'm still not sure which answer was <span class="redact">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>.</div>
+      <div class="frag-revealed">They asked if I'd do it again. I said <span class="cyan">yes</span>. I'm still not sure which answer was <span class="cyan">mine</span>.</div>
+      <div class="frag-hint">[ DECRYPTED ]</div>
+    </div>
+  </div>
+</section>
+
+<section id="builds">
+  <div class="section-head">
+    <span class="section-tag">// PRODUCTION LINE</span>
+    <h2 class="section-title">Choose your <span>chassis.</span></h2>
+  </div>
+  <div class="builds-grid">
+    <div class="build-card">
+      <div class="build-tag mono">MODEL-7</div>
+      <div class="build-name">Vanguard</div>
+      <p class="build-desc">Front-line reinforced frame. Built for impact resistance and split-second reflex routing.</p>
+      <div class="pill-row">
+        <span class="pill">Impact +40%</span>
+        <span class="pill">Reflex Tier III</span>
+      </div>
+      <div class="build-lockline">
+        <svg viewBox="0 0 12 12" fill="none"><rect x="2" y="5" width="8" height="6" rx="1" stroke="currentColor" stroke-width="1"/><path class="shackle" d="M4 5V3.5a2 2 0 0 1 4 0V5" stroke="currentColor" stroke-width="1"/></svg>
+        <span>FULL SCHEMATIC — CLEARANCE REQUIRED</span>
+      </div>
+    </div>
+    <div class="build-card">
+      <div class="build-tag mono">MODEL-3</div>
+      <div class="build-name">Wraith</div>
+      <p class="build-desc">Stealth-profile chassis with sound-dampened joints. Optimized for silence over speed.</p>
+      <div class="pill-row">
+        <span class="pill">Noise -62%</span>
+        <span class="pill">Stealth Mode</span>
+      </div>
+      <div class="build-lockline">
+        <svg viewBox="0 0 12 12" fill="none"><rect x="2" y="5" width="8" height="6" rx="1" stroke="currentColor" stroke-width="1"/><path class="shackle" d="M4 5V3.5a2 2 0 0 1 4 0V5" stroke="currentColor" stroke-width="1"/></svg>
+        <span>FULL SCHEMATIC — CLEARANCE REQUIRED</span>
+      </div>
+    </div>
+    <div class="build-card">
+      <div class="build-tag mono">MODEL-9</div>
+      <div class="build-name">Aegis</div>
+      <p class="build-desc">Support-class build with extended battery and mesh relay for whole-squad connectivity.</p>
+      <div class="pill-row">
+        <span class="pill">Battery 2.4x</span>
+        <span class="pill">Mesh Relay</span>
+      </div>
+      <div class="build-lockline">
+        <svg viewBox="0 0 12 12" fill="none"><rect x="2" y="5" width="8" height="6" rx="1" stroke="currentColor" stroke-width="1"/><path class="shackle" d="M4 5V3.5a2 2 0 0 1 4 0V5" stroke="currentColor" stroke-width="1"/></svg>
+        <span>FULL SCHEMATIC — CLEARANCE REQUIRED</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-section" id="upgrade">
+  <span class="section-tag">// FINAL PROMPT</span>
+  <h2>Your body is the <span>beta version.</span></h2>
+  <p>Submit for evaluation. Every unit ships with full diagnostic access and a lifetime firmware channel.</p>
+  <a href="#" class="btn btn-primary">Initiate Upgrade ▸</a>
+  <div class="applicant-count mono">APPLICANTS PROCESSED TODAY: <span id="applicantCount">0000</span> &nbsp;·&nbsp; QUEUE POSITION ASSIGNED ON SUBMIT</div>
+</section>
+
+<footer>
+  <div>© 2026 SYNTH-7 — SUBJECT ID <span id="subjectId" class="mono">////</span></div>
+  <div><a href="#systems">SYSTEMS</a> &nbsp;/&nbsp; <a href="#fragments">FRAGMENTS</a> &nbsp;/&nbsp; <a href="#builds">BUILDS</a> &nbsp;/&nbsp; <a href="#upgrade">UPGRADE</a></div>
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>
